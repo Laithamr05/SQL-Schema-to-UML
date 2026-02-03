@@ -16,6 +16,5 @@ npm run dev
 
 ## Next ideas
 - Better SQL parsing via a real grammar.
-- Auto layout (Dagre / ELK).
 - Export to SVG/PNG.
 - Save and load layout JSON.
