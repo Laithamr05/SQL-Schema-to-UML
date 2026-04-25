@@ -1,10 +1,25 @@
 import { Handle, Position } from "reactflow";
 import type { TableNodeData } from "../core/diagram";
 
+const handlePositions = [
+  { id: "left", position: Position.Left },
+  { id: "right", position: Position.Right },
+  { id: "top", position: Position.Top },
+  { id: "bottom", position: Position.Bottom },
+];
+
 export function TableNode({ data }: { data: TableNodeData }) {
   return (
     <div className="table-node">
-      <Handle type="target" position={Position.Left} />
+      {handlePositions.map((handle) => (
+        <Handle
+          key={`target-${handle.id}`}
+          id={`target-${handle.id}`}
+          type="target"
+          position={handle.position}
+          className="table-node__handle"
+        />
+      ))}
       <div className="table-node__title">{data.name}</div>
       <div className="table-node__head">
         <span>Key</span>
@@ -28,7 +43,15 @@ export function TableNode({ data }: { data: TableNodeData }) {
           </div>
         ))}
       </div>
-      <Handle type="source" position={Position.Right} />
+      {handlePositions.map((handle) => (
+        <Handle
+          key={`source-${handle.id}`}
+          id={`source-${handle.id}`}
+          type="source"
+          position={handle.position}
+          className="table-node__handle"
+        />
+      ))}
     </div>
   );
 }

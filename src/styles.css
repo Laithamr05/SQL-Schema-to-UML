@@ -225,6 +225,17 @@ body {
   letter-spacing: 0.04em;
 }
 
+.table-node__handle {
+  width: 1px;
+  height: 1px;
+  min-width: 1px;
+  min-height: 1px;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .react-flow__controls button {
   background: #fffefc;
   border-radius: 10px;
@@ -238,7 +249,13 @@ body {
 }
 
 .react-flow__edge-path {
-  stroke-linecap: round;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+}
+
+.crowfoot-edge line,
+.crowfoot-edge circle {
+  vector-effect: non-scaling-stroke;
 }
 
 .diagram-controls {

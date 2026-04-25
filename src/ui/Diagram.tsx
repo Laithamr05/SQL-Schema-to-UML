@@ -70,7 +70,6 @@ export function Diagram({ nodes, edges }: DiagramProps) {
         edgeTypes={edgeTypes}
         minZoom={0.2}
         maxZoom={2}
-        defaultZoom={1}
         defaultViewport={{ x: 0, y: 0, zoom: 1 }}
         onMove={(_, view) => setZoom(view.zoom)}
         zoomOnScroll={false}

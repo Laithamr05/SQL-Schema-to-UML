@@ -16,14 +16,13 @@ export function DiagramControls({
   onToggleFullscreen,
 }: DiagramControlsProps) {
   const { zoomIn, zoomOut, fitView } = useReactFlow();
-  const zoomStep = 0.12;
 
   return (
     <div className="diagram-controls">
       <button
         type="button"
         className="diagram-controls__btn"
-        onClick={() => zoomIn({ duration: 150, zoomStep })}
+        onClick={() => zoomIn({ duration: 150 })}
         title="Zoom in"
         aria-label="Zoom in"
       >
@@ -40,7 +39,7 @@ export function DiagramControls({
       <button
         type="button"
         className="diagram-controls__btn"
-        onClick={() => zoomOut({ duration: 150, zoomStep })}
+        onClick={() => zoomOut({ duration: 150 })}
         title="Zoom out"
         aria-label="Zoom out"
       >
